@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>My Planner</title>
+</head>
+<body>
+
+
+<main>
+
+    <!-- Calendar -->
+    <section class="card">
+        <h2>📅 الرزنامة</h2>
+
+        <div class="calendar-controls">
+            <button id="prev">❮</button>
+
+            <select id="month"></select>
+
+            <input type="number" id="year"
+                   min="1900" max="9999">
+
+            <button id="next">❯</button>
+        </div>
+
+        <div id="calendar"></div>
+    </section>
+
+    <!-- Daily planner -->
+    <section class="card" id="daily">
+        <h2 id="selectedDate"></h2>
+
+
+  <main id="daily">
+    <h2>YOUR DAILY CHECK-IN ♡</h2>
+
+    <section>
+      <label for="date">تاريخ اليوم</label>
+      <input type="date" id="date"
+        min="2027-01-01" max="2027-12-31">
+      <p id="dayName"></p>
+      <p>تقييم يومك <b id="percent">0%</b></p>
+      <div class="bar"><div id="progress"></div></div>
+    </section>
+
+    <section>
+      <h3>💧 شرب الماء</h3>
+      <p>كل كباية 250 ml</p>
+      <div class="water" id="water"></div>
+      <p id="waterCount" dir="ltr">0 / 2,000 ml</p>
+    </section>
+
+    <section>
+      <h3>🌙 الصلوات الخمس</h3>
+      <label><input type="checkbox" class="habit"> الصبح (الفجر)</label>
+      <label><input type="checkbox" class="habit"> الظهر</label>
+      <label><input type="checkbox" class="habit"> العصر</label>
+      <label><input type="checkbox" class="habit"> المغرب</label>
+      <label><input type="checkbox" class="habit"> العشاء</label>
+    </section>
+
+    <div class="panel">
+        <h3>🥗 أكلي وسعراتي</h3>
+        <p>هدف السعرات 1,500 kcal — البروتين 45 g على الأقل</p>
+        <input id="foodName" placeholder="شو أكلتِ أو شربتِ؟">
+        <input type="number" id="foodCalories" placeholder="السعرات">
+        <input type="number" id="foodProtein" placeholder="البروتين">
+        <button onclick="addFood()">إضافة للأكل اليومي +</button>
+        <ul id="foodList"></ul>
+        <p id="foodSummary"></p>
+        <textarea id="foodNote" placeholder="ملاحظات عن أكلك"></textarea>
+      </div>
+
+    <section>
+      <h3>🧴 العناية بنفسي</h3>
+      <label><input type="checkbox" class="habit"> العناية الصباحية</label>
+      <label><input type="checkbox" class="habit"> العناية المسائية</label>
+    </section>
+
+    <section>
+      <h3>📿 الأذكار</h3>
+      <label><input type="checkbox" class="habit"> أذكار الصباح</label>
+      <label><input type="checkbox" class="habit"> أذكار المساء</label>
+    </section>
+
+    <section>
+      <h3>🎓 الدراسة والتطوير</h3>
+      <label><input type="checkbox" class="habit"> الدراسة</label>
+      <label><input type="checkbox" class="habit"> تطوير المهارات</label>
+      <textarea id="study" placeholder="ملاحظات الدراسة"></textarea>
+    </section>
+
+    <section>
+      <h3>👟 خطواتي اليومية</h3>
+      <input type="number" min="0" id="steps"
+        placeholder="عدد الخطوات">
+      <p id="stepCount">0 / 5,000</p>
+      <div class="bar"><div id="stepProgress"></div></div>
+    </section>
+
+    <section>
+      <h3>🏃 الرياضة اليومية</h3>
+      <input type="number" min="0" id="exercise"
+        placeholder="المدة بالدقائق">
+      <input id="exerciseType" placeholder="نوع الرياضة">
+    </section>
+
+    <section>
+      <h3>📖 قراءة القرآن</h3>
+      <p>هدفي اليومي: 20 صفحة</p>
+      <div class="counter">
+        <button onclick="changeCount('quran',-1)">−</button>
+        <span id="quran">0</span>
+        <button onclick="changeCount('quran',1)">+</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>📚 قراءة كتاب</h3>
+      <p>هدفي اليومي: 5 صفحات</p>
+      <div class="counter">
+        <button onclick="changeCount('book',-1)">−</button>
+        <span id="book">0</span>
+        <button onclick="changeCount('book',1)">+</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>🎓 وقت الدراسة</h3>
+      <input type="number" min="0" id="studyTime"
+        placeholder="بالدقائق">
+    </section>
+
+    <section>
+      <h3>🌙 متابعة النوم</h3>
+      <input type="number" min="0" max="24" step="0.5"
+        id="sleep" placeholder="عدد ساعات النوم">
+    </section>
+
+    <section>
+      <h3>♡ توفير المال</h3>
+      <input type="number" min="0" step="0.01"
+        id="money" placeholder="المبلغ بالدولار">
+      <button onclick="addMoney()">إضافة المبلغ</button>
+      <p id="totalMoney">المجموع: 0$</p>
+    </section>
+  </main>
+
+  <main id="weekly" hidden>
+    <h2>المراجعة الأسبوعية</h2>
+    <section>
+      <h3>إنجازاتي</h3>
+      <textarea id="wins"></textarea>
+      <h3>ما تعلمته</h3>
+      <textarea id="learned"></textarea>
+      <h3>خطتي للأسبوع القادم</h3>
+      <textarea id="next"></textarea>
+    </section>
+  </main>
+
+  <main id="monthly" hidden>
+    <h2>تقدمي والتزامي</h2>
+    <section>
+      <h3>تقييم اليوم</h3>
+      <h2 id="dailyScore">0%</h2>
+      <h3>تقييم الشهر</h3>
+      <h2 id="monthScore">0%</h2>
+    </section>
+  </main>
+
+  <main id="goals" hidden>
+    <h2>أهدافي لعام 2027</h2>
+    <section>
+      <textarea id="yearGoals"
+        placeholder="أهدافي لهذه السنة"></textarea>
+    </section>
+  </main>
+
+  <footer>صُنعت بحب ♡ 2027</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const storageKey = "myPlanner2027";
+
+let records = {};
+try {
+  records = JSON.parse(localStorage.getItem(storageKey)) || {};
+} catch (error) {
+  records = {};
+}
+
+let currentDay = "";
+let data = {};
+
+const fields = [
+  "food", "study", "steps", "exercise",
+  "exerciseType", "studyTime", "sleep",
+  "wins", "learned", "next"
+];
+
+const habits = document.querySelectorAll(".habit");
+
+function save() {
+  records[currentDay] = data;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(records));
+  } catch (error) {
+    alert("تعذر حفظ البيانات في المتصفح.");
+  }
+}
+
+function showPage(page) {
+  ["daily", "weekly", "monthly", "goals"].forEach(id => {
+    $(id).hidden = id !== page;
+  });
+  update();
+  window.scrollTo(0, 0);
+}
+
+function loadDay() {
+  currentDay = $("date").value;
+  if (!currentDay) return;
+
+  data = records[currentDay] || {};
+
+  fields.forEach(id => {
+    $(id).value = data[id] ?? "";
+  });
+
+  habits.forEach((h, i) => {
+    h.checked = !!data["habit" + i];
+  });
+
+  $("dayName").textContent =
+    new Date(currentDay + "T12:00:00")
+      .toLocaleDateString("ar", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+  update();
+}
+
+function score(record) {
+  let count = 0;
+  habits.forEach((h, i) => {
+    if (record["habit" + i]) count++;
+  });
+  return count / habits.length * 100;
+}
+
+function update() {
+  const water = data.water || 0;
+
+  document.querySelectorAll(".water button")
+    .forEach((button, i) => {
+      button.classList.toggle("active", i < water);
+      button.textContent = i < water ? "♥" : "♡";
+      button.setAttribute("aria-pressed", i < water);
+    });
+
+  $("waterCount").textContent =
+    (water * 250).toLocaleString("en-US") + " / 2,000 ml";
+
+  $("quran").textContent = data.quran || 0;
+  $("book").textContent = data.book || 0;
+
+  $("totalMoney").textContent =
+    "المجموع: " + (data.savings || 0).toFixed(2) + "$";
+
+  const steps = Number(data.steps) || 0;
+  $("stepCount").textContent =
+    steps.toLocaleString("en-US") + " / 5,000";
+
+  $("stepProgress").style.width =
+    Math.min(100, Math.max(0, steps / 5000 * 100)) + "%";
+
+  const percent = Math.round(score(data));
+  $("percent").textContent = percent + "%";
+  $("progress").style.width = percent + "%";
+  $("dailyScore").textContent = percent + "%";
+
+  const month = currentDay.slice(0, 7);
+  const days = Object.keys(records)
+    .filter(day => day.startsWith(month));
+
+  const average = days.length
+    ? Math.round(days.reduce((sum, day) =>
+        sum + score(records[day]), 0) / days.length)
+    : 0;
+
+  $("monthScore").textContent = average + "%";
+}
+
+for (let i = 1; i <= 8; i++) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "♡";
+
+  button.onclick = () => {
+    data.water = data.water === i ? i - 1 : i;
+    save();
+    update();
+  };
+
+  $("water").appendChild(button);
+}
+
+function changeCount(id, amount) {
+  data[id] = Math.max(0, (data[id] || 0) + amount);
+  save();
+  update();
+}
+
+function addMoney() {
+  const amount = Number($("money").value);
+  if (amount > 0) {
+    data.savings = Math.round(
+      ((data.savings || 0) + amount) * 100
+    ) / 100;
+    $("money").value = "";
+    save();
+    update();
+  }
+}
+
+habits.forEach((h, i) => {
+  h.onchange = () => {
+    data["habit" + i] = h.checked;
+    save();
+    update();
+  };
+});
+
+fields.forEach(id => {
+  $(id).oninput = () => {
+    data[id] = $(id).value;
+    save();
+    update();
+  };
+});
+
+try {
+  $("yearGoals").value =
+    localStorage.getItem("planner2027Goals") || "";
+} catch (error) {}
+
+$("yearGoals").oninput = () => {
+  try {
+    localStorage.setItem("planner2027Goals", $("yearGoals").value);
+  } catch (error) {
+    alert("تعذر حفظ الأهداف.");
+  }
+};
+
+$("date").value = "2027-01-01";
+$("date").onchange = loadDay;
+loadDay();
+</script>
+<section>
+  <h3>📝 سجل الوزن والمقاسات</h3>
+
+  <label for="weight">الوزن (كغ)</label>
+  <input type="number" id="weight" min="0" step="0.1"
+         placeholder="الوزن بالكيلو">
+
+  <label for="chest">مقاس الصدر (سم)</label>
+  <input type="number" id="chest" min="0" step="0.1">
+
+  <label for="waist">مقاس الخصر (سم)</label>
+  <input type="number" id="waist" min="0" step="0.1">
+
+  <label for="abdomen">مقاس البطن (سم)</label>
+  <input type="number" id="abdomen" min="0" step="0.1">
+
+  <label for="arm">مقاس الذراع (سم)</label>
+  <input type="number" id="arm" min="0" step="0.1">
+
+  <label for="hips">مقاس الورك (سم)</label>
+  <input type="number" id="hips" min="0" step="0.1">
+
+  <label for="thigh">مقاس الفخذ (سم)</label>
+  <input type="number" id="thigh" min="0" step="0.1">
+</section>
+</body>
+</html

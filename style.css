@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  direction: rtl;
+  font-family: Arial, sans-serif;
+  color: #71334f;
+  background: linear-gradient(160deg, #f8c5da, #fff1f7 55%, #f5d1e2);
+}
+
+main {
+  width: 94%;
+  max-width: 900px;
+  margin: 24px auto;
+}
+
+h2 {
+  color: #a83e6b;
+  text-align: center;
+  font-size: 26px;
+  margin: 8px 0 20px;
+}
+
+h3 {
+  color: #a83e6b;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.card, section, .panel {
+  background: #fff9fc;
+  border: 2px solid #edb4cc;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 16px rgba(164, 65, 108, .12);
+}
+
+#daily {
+  border-radius: 22px;
+}
+
+.calendar-controls, .counter, .water {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  font: inherit;
+  background: #cf6994;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ad4875;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: #71334f;
+  background: #fff;
+  border: 1px solid #dda0ba;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+input:not([type="checkbox"]), textarea {
+  width: 100%;
+  margin: 6px 0;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#month {
+  flex: 1;
+  min-width: 0;
+}
+
+#year {
+  width: 90px;
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 16px;
+}
+
+#calendar button {
+  background: #f9d5e5;
+  color: #71334f;
+  padding: 10px 2px;
+}
+
+#calendar button.active {
+  background: #ad4875;
+  color: white;
+}
+
+label {
+  display: block;
+  background: #fce5ef;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #b84e7d;
+  vertical-align: middle;
+}
+
+/* قطرات الماء */
+#water button {
+  font-size: 0;
+  padding: 8px;
+  background: #edf7ff;
+  border: 1px solid #b8dafa;
+}
+
+#water button::after {
+  content: "💧";
+  font-size: 28px;
+  opacity: .35;
+}
+
+#water button.active {
+  background: #b9e2ff;
+  border-color: #479cda;
+}
+
+#water button.active::after {
+  opacity: 1;
+}
+
+#waterCount {
+  color: #267bb8;
+  text-align: center;
+  font-weight: bold;
+}
+
+.bar {
+  height: 14px;
+  background: #f5d5e3;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progress, #stepProgress {
+  width: 0;
+  height: 100%;
+  background: #d96b99;
+  border-radius: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #a83e6b;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  main { width: 96%; }
+  section, .card, .panel { padding: 12px; }
+  #calendar { gap: 3px; }
+}
